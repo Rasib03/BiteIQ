@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "357071937606",
+    "project_id": "biteiq-ab50d",
+    "storage_bucket": "biteiq-ab50d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:357071937606:android:c6625250853b9b318a2a47",
+        "android_client_info": {
+          "package_name": "com.example.bite_iq"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "357071937606-k448eknbki1s6ea12hnf9mfpcdbtsk9n.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.bite_iq",
+            "certificate_hash": "2b9cfac4877fec7db47b19727b447467702a179a"
+          }
+        },
+        {
+          "client_id": "357071937606-oth61l8t8gjnnslfrgbrjts32vrelkuo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDBf8EP8GXJzoqQSjMMyRPgPEeBEQ6BAwU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "357071937606-oth61l8t8gjnnslfrgbrjts32vrelkuo.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
