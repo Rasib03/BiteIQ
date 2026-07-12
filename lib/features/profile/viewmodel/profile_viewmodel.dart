@@ -1,5 +1,8 @@
 import 'dart:async';
+import 'package:bite_iq/app/app_dimensions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../app/app_colors.dart';
 import '../../../app/route_names.dart';
@@ -74,17 +77,58 @@ class ProfileViewModel extends GetxController {
 
   void onEditProfileTapped() => Get.toNamed('/editProfile');
 
-  void onPersonalInfoTapped() {}
-
   void onNotificationsTapped() {}
 
-  void onLanguageTapped() {}
+  void onLanguageTapped() {
+    Get.bottomSheet(
+      Container(
+        padding: EdgeInsets.symmetric(
+          vertical: AppDimensions.spaceLG,
+          horizontal: AppDimensions.space,
+        ),
+        decoration: BoxDecoration(
+          color: Get.isDarkMode ? AppColors.grey400 : AppColors.white,
+          borderRadius: const BorderRadius.only(
+            topLeft: Radius.circular(AppDimensions.spaceLG),
+            topRight: Radius.circular(AppDimensions.spaceLG),
+          ),
+        ),
+        child: Wrap(
+          children: [
+            ListTile(
+              leading: const Icon(Icons.language, color: Colors.blue),
+              title: const Text('English'),
+              trailing: Get.locale?.languageCode == 'en'
+                  ? const Icon(Icons.check, color: Colors.green)
+                  : null,
+              onTap: () {
+                Get.updateLocale(const Locale('en', 'US'));
+                Get.back(); // Closes bottom sheet
+              },
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.language, color: Colors.green),
+              title: const Text('اردو'),
+              trailing: Get.locale?.languageCode == 'ur'
+                  ? const Icon(Icons.check, color: Colors.green)
+                  : null,
+              onTap: () {
+                Get.updateLocale(const Locale('ur', 'PK'));
+                Get.back(); // Closes bottom sheet
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
-  void onPrivacyPolicyTapped() {}
+  void onPrivacyPolicyTapped() => Get.toNamed(Routes.privacyPolicy);
 
-  void onHelpSupportTapped() {}
+  void onHelpSupportTapped() => Get.toNamed(Routes.helpSupport);
 
-  void onAboutTapped() {}
+  void onAboutTapped() => Get.toNamed(Routes.about);
 
   Future<void> onLogoutTapped() async {
     await _authRepo.signOut();

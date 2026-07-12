@@ -11,6 +11,7 @@ class UserProfileModel {
     this.dailyCalorieGoal = 2000,
     this.dailyWaterGoalL = 3.0,
     this.currentGoal = 'Maintain',
+    this.currentGender = 'Male',
     this.streakDays = 0,
     this.mealsLogged = 0,
     this.waterGoalsDone = 0,
@@ -27,6 +28,7 @@ class UserProfileModel {
   final int dailyCalorieGoal;
   final double dailyWaterGoalL;
   final String currentGoal;
+  final String currentGender;
   final int streakDays;
   final int mealsLogged;
   final int waterGoalsDone;
@@ -68,6 +70,7 @@ class UserProfileModel {
       dailyCalorieGoal: (d['dailyCalorieGoal'] as num?)?.toInt() ?? 2000,
       dailyWaterGoalL: (d['dailyWaterGoalL'] as num?)?.toDouble() ?? 3.0,
       currentGoal: d['currentGoal'] as String? ?? 'Maintain',
+      currentGender: d['currentGender'] as String? ?? 'Male',
       streakDays: (d['streakDays'] as num?)?.toInt() ?? 0,
       mealsLogged: (d['mealsLogged'] as num?)?.toInt() ?? 0,
       waterGoalsDone: (d['waterGoalsDone'] as num?)?.toInt() ?? 0,
@@ -85,6 +88,7 @@ class UserProfileModel {
     'dailyCalorieGoal': dailyCalorieGoal,
     'dailyWaterGoalL': dailyWaterGoalL,
     'currentGoal': currentGoal,
+    'currentGender': currentGender,
     'streakDays': streakDays,
     'mealsLogged': mealsLogged,
     'waterGoalsDone': waterGoalsDone,
@@ -103,6 +107,7 @@ class UserProfileModel {
     int? dailyCalorieGoal,
     double? dailyWaterGoalL,
     String? currentGoal,
+    String? currentGender,
     int? streakDays,
     int? mealsLogged,
     int? waterGoalsDone,
@@ -117,6 +122,7 @@ class UserProfileModel {
     dailyCalorieGoal: dailyCalorieGoal ?? this.dailyCalorieGoal,
     dailyWaterGoalL: dailyWaterGoalL ?? this.dailyWaterGoalL,
     currentGoal: currentGoal ?? this.currentGoal,
+    currentGender: currentGender ?? this.currentGender,
     streakDays: streakDays ?? this.streakDays,
     mealsLogged: mealsLogged ?? this.mealsLogged,
     waterGoalsDone: waterGoalsDone ?? this.waterGoalsDone,

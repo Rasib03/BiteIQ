@@ -33,7 +33,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
               ),
             ),
             Text(
-              "Here's your daily overview",
+              "home_daily_overview".tr,
               style: AppTextStyles.caption(
                 color: isDark
                     ? AppColors.textSecondaryDark

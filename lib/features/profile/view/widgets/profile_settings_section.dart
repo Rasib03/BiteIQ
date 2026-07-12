@@ -33,13 +33,6 @@ class ProfileSettingsSection extends StatelessWidget {
       child: Column(
         children: [
           SettingsTile(
-            icon: Icons.person_outline_rounded,
-            title: AppStrings.personalInfo,
-            subtitle: 'Name, gender, date of birth',
-            onTap: vm.onPersonalInfoTapped,
-          ),
-          _divider(isDark),
-          SettingsTile(
             icon: Icons.notifications_outlined,
             title: AppStrings.notificationSettings,
             subtitle: 'Meal reminders, water alerts',

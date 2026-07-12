@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../app/app_colors.dart';
 import '../../../../app/app_dimensions.dart';
-import '../../../../app/app_strings.dart';
 import '../../../../app/app_text_styles.dart';
 import '../../viewmodel/home_viewmodel.dart';
 
@@ -106,13 +105,10 @@ class WaterCard extends StatelessWidget {
                   vertical: AppDimensions.paddingSM,
                 ),
                 decoration: BoxDecoration(
+                  shape: BoxShape.circle,
                   color: AppColors.info,
-                  borderRadius: BorderRadius.circular(AppDimensions.radiusFull),
                 ),
-                child: Text(
-                  AppStrings.addWater,
-                  style: AppTextStyles.labelSmall(color: AppColors.white),
-                ),
+                child: Icon(Icons.add, color: AppColors.white),
               ),
             ),
           ],

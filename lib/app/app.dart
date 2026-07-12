@@ -1,3 +1,4 @@
+import 'package:bite_iq/app/app_translations.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'app_binding.dart';
@@ -19,6 +20,9 @@ class MyApp extends StatelessWidget {
       builder: (themeController) {
         return GetMaterialApp(
           title: AppStrings.appName,
+          translations: AppTranslations(),
+          locale: const Locale('en', 'US'),
+          fallbackLocale: Locale('en', 'US'),
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,

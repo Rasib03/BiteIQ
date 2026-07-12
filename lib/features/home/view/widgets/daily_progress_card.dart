@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../app/app_colors.dart';
 import '../../../../app/app_dimensions.dart';
-import '../../../../app/app_strings.dart';
 import '../../../../app/app_text_styles.dart';
 import '../../viewmodel/home_viewmodel.dart';
 
@@ -37,7 +36,7 @@ class DailyProgressCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    AppStrings.todayProgress,
+                    'home_today_progress'.tr,
                     style: AppTextStyles.labelMedium(
                       color: AppColors.white.withValues(alpha: 0.85),
                     ),
@@ -48,19 +47,19 @@ class DailyProgressCard extends StatelessWidget {
                     style: AppTextStyles.displayMedium(color: AppColors.white),
                   ),
                   Text(
-                    AppStrings.kcal,
+                    'cal_kcal'.tr,
                     style: AppTextStyles.bodySmall(
                       color: AppColors.white.withValues(alpha: 0.75),
                     ),
                   ),
                   const SizedBox(height: AppDimensions.spaceXL),
                   _CalorieStat(
-                    label: AppStrings.calorieGoal,
+                    label: 'cal_goal'.tr,
                     value: '${vm.calorieGoal} kcal',
                   ),
                   const SizedBox(height: AppDimensions.spaceSM),
                   _CalorieStat(
-                    label: AppStrings.caloriesRemaining,
+                    label: 'cal_remaining'.tr,
                     value: '${vm.caloriesRemaining} kcal',
                   ),
                 ],

@@ -16,8 +16,6 @@ class EditProfile extends GetView<EditProfileViewModel> {
     final profileVm = Get.find<ProfileViewModel>();
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    // vm.prefillFrom(profileVm.profile);
-
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -50,11 +48,16 @@ class EditProfile extends GetView<EditProfileViewModel> {
                       ),
                     ),
                   )
-                : TextButton(
-                    onPressed: vm.onSavePressed,
-                    child: Text(
-                      'Save',
-                      style: AppTextStyles.labelLarge(color: AppColors.primary),
+                : Padding(
+                    padding: EdgeInsets.only(right: AppDimensions.space),
+                    child: TextButton(
+                      onPressed: vm.onSavePressed,
+                      child: Text(
+                        'Save',
+                        style: AppTextStyles.labelLarge(
+                          color: AppColors.primary,
+                        ),
+                      ),
                     ),
                   ),
           ),
@@ -132,6 +135,8 @@ class EditProfile extends GetView<EditProfileViewModel> {
                         vm.validatePositiveNumber(v, 'target weight'),
                     isDark: isDark,
                   ),
+                  const SizedBox(height: AppDimensions.spaceXL),
+                  _GenderDropdown(vm: vm, isDark: isDark),
                 ],
               ),
               const SizedBox(height: AppDimensions.spaceXL),
@@ -405,6 +410,51 @@ class _GoalDropdown extends StatelessWidget {
               ),
             ),
             items: EditProfileViewModel.goalOptions
+                .map((g) => DropdownMenuItem(value: g, child: Text(g)))
+                .toList(),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _GenderDropdown extends StatelessWidget {
+  const _GenderDropdown({required this.vm, required this.isDark});
+
+  final EditProfileViewModel vm;
+  final bool isDark;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Gender',
+          style: AppTextStyles.inputLabel(
+            color: isDark ? AppColors.textSecondaryDark : AppColors.grey600,
+          ),
+        ),
+        const SizedBox(height: AppDimensions.spaceXS),
+        Obx(
+          () => DropdownButtonFormField<String>(
+            value: vm.selectedGender,
+            onChanged: vm.setGender,
+            style: AppTextStyles.inputText(
+              color: isDark
+                  ? AppColors.textPrimaryDark
+                  : AppColors.textPrimaryLight,
+            ),
+            dropdownColor: isDark ? AppColors.darkCard : AppColors.lightSurface,
+            decoration: InputDecoration(
+              prefixIcon: Icon(
+                Icons.flag_outlined,
+                size: AppDimensions.iconMD,
+                color: isDark ? AppColors.grey500 : AppColors.grey400,
+              ),
+            ),
+            items: EditProfileViewModel.genderOptions
                 .map((g) => DropdownMenuItem(value: g, child: Text(g)))
                 .toList(),
           ),

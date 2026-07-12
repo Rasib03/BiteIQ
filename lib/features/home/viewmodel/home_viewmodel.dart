@@ -56,17 +56,19 @@ class HomeViewModel extends GetxController {
     final pct = (calorieProgress * 100).toInt();
     if (pct < 30)
       return "Great start! You've consumed $pct% of your calorie goal today.";
+
     if (pct < 70) return "You're $pct% toward your calorie goal. Keep it up!";
     if (pct < 90)
       return "Almost there — $pct% of your goal reached. Consider a light snack.";
+
     return "You've hit $pct% of your calorie goal. Great work today!";
   }
 
   String get greeting {
     final h = DateTime.now().hour;
-    if (h < 12) return 'Good Morning';
-    if (h < 17) return 'Good Afternoon';
-    return 'Good Evening';
+    if (h < 12) return 'home_good_morning'.tr;
+    if (h < 17) return 'home_good_afternoon'.tr;
+    return 'home_good_evening'.tr;
   }
 
   List<WeekDayData> get weekDays {

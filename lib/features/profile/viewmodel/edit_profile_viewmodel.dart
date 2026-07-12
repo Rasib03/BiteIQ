@@ -22,18 +22,22 @@ class EditProfileViewModel extends GetxController {
   final waterGoalController = TextEditingController();
 
   final _selectedGoal = 'Maintain'.obs;
+  final _selectedGender = 'Male'.obs;
   final _isLoading = false.obs;
   final _isSaved = false.obs;
 
   bool get isLoading => _isLoading.value;
   bool get isSaved => _isSaved.value;
   String get selectedGoal => _selectedGoal.value;
+  String get selectedGender => _selectedGender.value;
 
   static const List<String> goalOptions = [
     'Lose Weight',
     'Maintain',
     'Gain Weight',
   ];
+
+  static const List<String> genderOptions = ['Male', 'Female'];
 
   @override
   void onInit() {
@@ -48,6 +52,10 @@ class EditProfileViewModel extends GetxController {
 
   void setGoal(String? value) {
     if (value != null) _selectedGoal.value = value;
+  }
+
+  void setGender(String? value) {
+    if (value != null) _selectedGender.value = value;
   }
 
   void prefillFrom(UserProfileModel? profile) {
@@ -65,6 +73,7 @@ class EditProfileViewModel extends GetxController {
     calorieGoalController.text = profile.dailyCalorieGoal.toString();
     waterGoalController.text = profile.dailyWaterGoalL.toStringAsFixed(1);
     _selectedGoal.value = profile.currentGoal;
+    _selectedGender.value = profile.currentGender;
   }
 
   Future<void> onSavePressed() async {
@@ -90,6 +99,7 @@ class EditProfileViewModel extends GetxController {
                 dailyWaterGoalL:
                     double.tryParse(waterGoalController.text) ?? 3.0,
                 currentGoal: _selectedGoal.value,
+                currentGender: _selectedGender.value,
               );
       await _profileRepo.updateProfile(updated);
       _isSaved.value = true;
@@ -151,6 +161,7 @@ class EditProfileViewModel extends GetxController {
     final n = double.tryParse(v);
     if (n == null || n < 0.5 || n > 10)
       return 'Enter a value between 0.5–10 L.';
+
     return null;
   }
 
