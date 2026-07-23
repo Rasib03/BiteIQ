@@ -1,11 +1,11 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'package:bite_iq/app/app_dimensions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../app/app_colors.dart';
 import '../../../app/route_names.dart';
+import '../../../core/services/notification_service.dart';
 import '../../../data/models/user_profile_model.dart';
 import '../../authentication/repository/auth_repository.dart';
 import '../repository/profile_repository.dart';
@@ -77,7 +77,7 @@ class ProfileViewModel extends GetxController {
 
   void onEditProfileTapped() => Get.toNamed('/editProfile');
 
-  void onNotificationsTapped() {}
+  void onNotificationsTapped() => Get.toNamed(Routes.notificationSettings);
 
   void onLanguageTapped() {
     Get.bottomSheet(
@@ -103,7 +103,7 @@ class ProfileViewModel extends GetxController {
                   : null,
               onTap: () {
                 Get.updateLocale(const Locale('en', 'US'));
-                Get.back(); // Closes bottom sheet
+                Get.back();
               },
             ),
             const Divider(),
@@ -115,7 +115,7 @@ class ProfileViewModel extends GetxController {
                   : null,
               onTap: () {
                 Get.updateLocale(const Locale('ur', 'PK'));
-                Get.back(); // Closes bottom sheet
+                Get.back();
               },
             ),
           ],
@@ -131,6 +131,7 @@ class ProfileViewModel extends GetxController {
   void onAboutTapped() => Get.toNamed(Routes.about);
 
   Future<void> onLogoutTapped() async {
+    NotificationService.instance.cancelAll();
     await _authRepo.signOut();
     Get.offAllNamed(Routes.signIn);
   }

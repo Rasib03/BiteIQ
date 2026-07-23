@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../app/app_colors.dart';
 import '../../../app/app_dimensions.dart';
 import '../../../app/app_strings.dart';
 import '../../../app/app_text_styles.dart';
+import '../../../app/route_names.dart';
 import '../../../core/widgets/section_header.dart';
 import 'widgets/achievements_card.dart';
 import 'widgets/goals_card.dart';
@@ -51,7 +52,11 @@ class Profile extends StatelessWidget {
                   const SizedBox(height: AppDimensions.spaceMD),
                   const HealthSummaryCard(),
                   const SizedBox(height: AppDimensions.spaceXL),
-                  SectionHeader(title: AppStrings.myGoals),
+                  SectionHeader(
+                    title: AppStrings.myGoals,
+                    actionLabel: 'Edit',
+                    onAction: () => Get.toNamed(Routes.goals),
+                  ),
                   const SizedBox(height: AppDimensions.spaceMD),
                   const GoalsCard(),
                   const SizedBox(height: AppDimensions.spaceXL),

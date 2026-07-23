@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../app/app_colors.dart';
 import '../../../../app/app_dimensions.dart';
 import '../../../../app/app_text_styles.dart';
 import '../../../../app/route_names.dart';
+import '../../../notifications/viewmodel/notification_viewmodel.dart';
 import '../../viewmodel/home_viewmodel.dart';
 
 class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -44,29 +45,38 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
         centerTitle: false,
         actions: [
-          Stack(
-            children: [
-              IconButton(
-                icon: Icon(
-                  Icons.notifications_outlined,
-                  color: isDark ? AppColors.textPrimaryDark : AppColors.grey700,
-                ),
-                onPressed: () {},
-              ),
-              Positioned(
-                top: 10,
-                right: 10,
-                child: Container(
-                  width: 8,
-                  height: 8,
-                  decoration: const BoxDecoration(
-                    color: AppColors.error,
-                    shape: BoxShape.circle,
+          Obx(() {
+            final notifVm = Get.find<NotificationViewModel>();
+            final hasUnread = notifVm.hasUnread;
+            return Stack(
+              children: [
+                IconButton(
+                  icon: Icon(
+                    hasUnread
+                        ? Icons.notifications_rounded
+                        : Icons.notifications_outlined,
+                    color: isDark
+                        ? AppColors.textPrimaryDark
+                        : AppColors.grey700,
                   ),
+                  onPressed: () => Get.toNamed(Routes.notifications),
                 ),
-              ),
-            ],
-          ),
+                if (hasUnread)
+                  Positioned(
+                    top: 10,
+                    right: 10,
+                    child: Container(
+                      width: 8,
+                      height: 8,
+                      decoration: const BoxDecoration(
+                        color: AppColors.error,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          }),
           GestureDetector(
             onTap: () => Get.toNamed(Routes.profile),
             child: Padding(

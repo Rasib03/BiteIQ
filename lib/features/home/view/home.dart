@@ -1,16 +1,17 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../app/app_colors.dart';
 import '../../../app/app_dimensions.dart';
 import '../../../app/app_strings.dart';
 import '../../../app/app_text_styles.dart';
+import '../../../app/route_names.dart';
+import '../../../core/widgets/quick_action_card.dart';
 import '../viewmodel/home_viewmodel.dart';
 import 'widgets/ai_insight_card.dart';
 import 'widgets/daily_progress_card.dart';
 import 'widgets/home_app_bar.dart';
 import 'widgets/macros_card.dart';
 import 'widgets/meals_section.dart';
-import 'widgets/quick_actions_section.dart';
 import 'widgets/water_card.dart';
 import 'widgets/weekly_summary_card.dart';
 
@@ -51,9 +52,11 @@ class Home extends StatelessWidget {
                 const SizedBox(height: AppDimensions.spaceMD),
                 const WaterCard(),
                 const SizedBox(height: AppDimensions.spaceXL),
-                const MealsSection(),
+                _SectionLabel(AppStrings.quickActions),
+                const SizedBox(height: AppDimensions.spaceMD),
+                const _QuickActions(),
                 const SizedBox(height: AppDimensions.spaceXL),
-                const QuickActionsSection(),
+                const MealsSection(),
                 const SizedBox(height: AppDimensions.spaceXL),
                 const AiInsightCard(),
                 const SizedBox(height: AppDimensions.spaceXL),
@@ -64,18 +67,6 @@ class Home extends StatelessWidget {
           ),
         );
       }),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {},
-        backgroundColor: AppColors.primary,
-        shape: const CircleBorder(),
-        elevation: 4,
-        child: const Icon(
-          Icons.document_scanner_outlined,
-          color: AppColors.white,
-          size: AppDimensions.iconDefault,
-        ),
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: const AppBottomNav(),
     );
   }
@@ -94,6 +85,69 @@ class _SectionLabel extends StatelessWidget {
       style: AppTextStyles.headlineSmall(
         color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
       ),
+    );
+  }
+}
+
+class _QuickActions extends StatelessWidget {
+  const _QuickActions();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: QuickActionCard(
+            label: AppStrings.scanMeal,
+            icon: Icons.document_scanner_outlined,
+            gradient: const LinearGradient(
+              colors: [AppColors.primary, AppColors.primaryDark],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            onTap: () => Get.toNamed(Routes.scanner),
+          ),
+        ),
+        const SizedBox(width: AppDimensions.spaceMD),
+        Expanded(
+          child: QuickActionCard(
+            label: AppStrings.mealHistory,
+            icon: Icons.history_rounded,
+            gradient: const LinearGradient(
+              colors: [AppColors.secondary, AppColors.secondaryDark],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            onTap: () => Get.toNamed(Routes.history),
+          ),
+        ),
+        const SizedBox(width: AppDimensions.spaceMD),
+        Expanded(
+          child: QuickActionCard(
+            label: AppStrings.nutritionAnalytics,
+            icon: Icons.bar_chart_rounded,
+            gradient: const LinearGradient(
+              colors: [AppColors.info, Color(0xFF0D72B8)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            onTap: () => Get.toNamed(Routes.analytics),
+          ),
+        ),
+        const SizedBox(width: AppDimensions.spaceMD),
+        Expanded(
+          child: QuickActionCard(
+            label: AppStrings.waterTracker,
+            icon: Icons.water_drop_outlined,
+            gradient: const LinearGradient(
+              colors: [Color(0xFF29B6F6), Color(0xFF0288D1)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            onTap: () => Get.toNamed(Routes.water),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -117,7 +171,7 @@ class _AppBottomNavState extends State<AppBottomNav> {
     _NavConfig(
       icon: Icons.document_scanner_outlined,
       activeIcon: Icons.document_scanner_rounded,
-      label: 'Scanner',
+      label: 'Scan',
     ),
     _NavConfig(
       icon: Icons.history_outlined,
@@ -132,6 +186,14 @@ class _AppBottomNavState extends State<AppBottomNav> {
   ];
 
   void _onTap(int index) {
+    if (index == 1) {
+      Get.toNamed('/scanner');
+      return;
+    }
+    if (index == 2) {
+      Get.toNamed('/history');
+      return;
+    }
     if (index == 3) {
       Get.toNamed('/profile');
       return;
@@ -142,68 +204,139 @@ class _AppBottomNavState extends State<AppBottomNav> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bg = isDark ? AppColors.darkSurface : AppColors.lightSurface;
 
-    return BottomAppBar(
-      color: bg,
-      elevation: 12,
-      notchMargin: 10,
-      shape: const CircularNotchedRectangle(),
-      child: SizedBox(
+return Container(
+      padding: EdgeInsets.only(
+        left: AppDimensions.spaceMD,
+        right: AppDimensions.spaceMD,
+        bottom: MediaQuery.of(context).padding.bottom + AppDimensions.spaceMD,
+        top: AppDimensions.spaceSM,
+      ),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkBackground : AppColors.lightBackground,
+        border: Border(
+          top: BorderSide(
+            color: isDark ? AppColors.darkDivider : AppColors.grey200,
+            width: AppDimensions.dividerThickness,
+          ),
+        ),
+      ),
+      child: Container(
         height: 64,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            _buildItem(0),
-            _buildItem(1),
-            const SizedBox(width: 60),
-            _buildItem(2),
-            _buildItem(3),
+        decoration: BoxDecoration(
+          color: isDark ? AppColors.darkCard : AppColors.white,
+          borderRadius: BorderRadius.circular(AppDimensions.radiusXXL),
+          boxShadow: [
+            BoxShadow(
+              color: isDark
+                  ? AppColors.black.withValues(alpha: 0.40)
+                  : AppColors.primary.withValues(alpha: 0.12),
+              blurRadius: 24,
+              spreadRadius: 0,
+              offset: const Offset(0, 6),
+            ),
+            BoxShadow(
+              color: AppColors.black.withValues(alpha: 0.06),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
           ],
+        ),
+        child: Row(
+          children: List.generate(
+            _items.length,
+            (i) => Expanded(
+              child: _NavItem(
+                config: _items[i],
+                selected: _selectedIndex == i,
+                isDark: isDark,
+                onTap: () => _onTap(i),
+              ),
+            ),
+          ),
         ),
       ),
     );
   }
+}
 
-  Widget _buildItem(int index) {
-    final cfg = _items[index];
-    final selected = _selectedIndex == index;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+class _NavItem extends StatelessWidget {
+  const _NavItem({
+    required this.config,
+    required this.selected,
+    required this.isDark,
+    required this.onTap,
+  });
 
+  final _NavConfig config;
+  final bool selected;
+  final bool isDark;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => _onTap(index),
+      onTap: onTap,
       behavior: HitTestBehavior.opaque,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppDimensions.paddingMD,
-          vertical: AppDimensions.paddingXS,
-        ),
-        decoration: selected
-            ? BoxDecoration(
-                color: AppColors.primaryLight,
-                borderRadius: BorderRadius.circular(AppDimensions.radiusFull),
-              )
-            : null,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              selected ? cfg.activeIcon : cfg.icon,
-              color: selected
-                  ? AppColors.primary
-                  : (isDark ? AppColors.grey500 : AppColors.grey400),
-              size: 22,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 260),
+            curve: Curves.easeInOut,
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimensions.spaceMD,
+              vertical: AppDimensions.spaceXS,
             ),
-            if (selected) ...[
-              const SizedBox(width: AppDimensions.spaceXS),
-              Text(
-                cfg.label,
-                style: AppTextStyles.labelSmall(color: AppColors.primary),
+            decoration: BoxDecoration(
+              color: selected
+                  ? AppColors.primary.withValues(alpha: 0.12)
+                  : Colors.transparent,
+              borderRadius: BorderRadius.circular(AppDimensions.radiusFull),
+            ),
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 200),
+              transitionBuilder: (child, anim) =>
+                  ScaleTransition(scale: anim, child: child),
+              child: Icon(
+                selected ? config.activeIcon : config.icon,
+                key: ValueKey(selected),
+                size: 24,
+                color: selected
+                    ? AppColors.primary
+                    : (isDark ? AppColors.grey500 : AppColors.grey400),
               ),
-            ],
-          ],
-        ),
+            ),
+          ),
+
+          const SizedBox(height: AppDimensions.spaceXXS),
+
+AnimatedDefaultTextStyle(
+            duration: const Duration(milliseconds: 200),
+            style:
+                AppTextStyles.caption(
+                  color: selected
+                      ? AppColors.primary
+                      : (isDark ? AppColors.grey500 : AppColors.grey400),
+                ).copyWith(
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+                ),
+            child: Text(config.label),
+          ),
+
+const SizedBox(height: AppDimensions.spaceXXS),
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 260),
+            curve: Curves.easeInOut,
+            width: selected ? 16 : 0,
+            height: 3,
+            decoration: BoxDecoration(
+              color: AppColors.primary,
+              borderRadius: BorderRadius.circular(AppDimensions.radiusFull),
+            ),
+          ),
+        ],
       ),
     );
   }

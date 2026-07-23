@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../app/app_colors.dart';
 import '../../app/app_dimensions.dart';
 import '../../app/app_text_styles.dart';
@@ -55,7 +55,7 @@ class AppTextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Label
+
         Text(
           labelText,
           style: AppTextStyles.inputLabel(
@@ -63,7 +63,7 @@ class AppTextField extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppDimensions.spaceXS),
-        // Field
+
         TextFormField(
           controller: controller,
           focusNode: focusNode,

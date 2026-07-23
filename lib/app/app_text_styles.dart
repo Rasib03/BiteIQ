@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 import 'app_dimensions.dart';
 
 abstract class AppTextStyles {
-  // Headings
+
   static TextStyle displayLarge({Color? color}) => GoogleFonts.inter(
     fontSize: AppDimensions.fontDisplayLG,
     fontWeight: FontWeight.w800,
@@ -39,8 +39,7 @@ abstract class AppTextStyles {
     color: color ?? AppColors.textPrimaryLight,
   );
 
-  // Body
-  static TextStyle bodyLarge({Color? color}) => GoogleFonts.inter(
+static TextStyle bodyLarge({Color? color}) => GoogleFonts.inter(
     fontSize: AppDimensions.fontMD,
     fontWeight: FontWeight.w400,
     color: color ?? AppColors.textPrimaryLight,
@@ -61,8 +60,7 @@ abstract class AppTextStyles {
     height: 1.5,
   );
 
-  // Labels
-  static TextStyle labelLarge({Color? color}) => GoogleFonts.inter(
+static TextStyle labelLarge({Color? color}) => GoogleFonts.inter(
     fontSize: AppDimensions.fontMD,
     fontWeight: FontWeight.w600,
     color: color ?? AppColors.textPrimaryLight,
@@ -82,8 +80,7 @@ abstract class AppTextStyles {
     letterSpacing: 0.2,
   );
 
-  // Button
-  static TextStyle buttonPrimary({Color? color}) => GoogleFonts.inter(
+static TextStyle buttonPrimary({Color? color}) => GoogleFonts.inter(
     fontSize: AppDimensions.fontMD,
     fontWeight: FontWeight.w600,
     color: color ?? AppColors.white,
@@ -97,8 +94,7 @@ abstract class AppTextStyles {
     letterSpacing: 0.3,
   );
 
-  // Input
-  static TextStyle inputText({Color? color}) => GoogleFonts.inter(
+static TextStyle inputText({Color? color}) => GoogleFonts.inter(
     fontSize: AppDimensions.fontDefault,
     fontWeight: FontWeight.w400,
     color: color ?? AppColors.textPrimaryLight,
@@ -116,8 +112,7 @@ abstract class AppTextStyles {
     color: color ?? AppColors.grey600,
   );
 
-  // Links
-  static TextStyle link({Color? color}) => GoogleFonts.inter(
+static TextStyle link({Color? color}) => GoogleFonts.inter(
     fontSize: AppDimensions.fontDefault,
     fontWeight: FontWeight.w600,
     color: color ?? AppColors.primary,

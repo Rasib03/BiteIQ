@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../app/app_colors.dart';
 import '../../../../app/app_dimensions.dart';
@@ -46,7 +46,7 @@ class MealsSection extends StatelessWidget {
           SectionHeader(
             title: AppStrings.todaysMeals,
             actionLabel: AppStrings.seeAll,
-            onAction: () {},
+            onAction: () => Get.toNamed('/history'),
           ),
           const SizedBox(height: AppDimensions.spaceMD),
           if (meals.isEmpty)

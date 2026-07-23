@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../app/app_colors.dart';
 import '../../../app/app_strings.dart';
 import '../../../core/exceptions/auth_exception.dart';
+import '../../../core/services/notification_service.dart';
 import '../repository/auth_repository.dart';
 
 class SignInViewModel extends GetxController {
@@ -37,6 +38,7 @@ class SignInViewModel extends GetxController {
         email: emailController.text.trim(),
         password: passwordController.text,
       );
+      await _scheduleNotifications();
       Get.offAllNamed('/home');
     } on AuthException catch (e) {
       _showErrorSnackbar(e.message);
@@ -52,6 +54,7 @@ class SignInViewModel extends GetxController {
     _isGoogleLoading.value = true;
     try {
       await _authRepository.signInWithGoogle();
+      await _scheduleNotifications();
       Get.offAllNamed('/home');
     } on AuthException catch (e) {
       _showErrorSnackbar(e.message);
@@ -60,6 +63,17 @@ class SignInViewModel extends GetxController {
     } finally {
       _isGoogleLoading.value = false;
     }
+  }
+
+Future<void> _scheduleNotifications() async {
+    final ns = NotificationService.instance;
+    final granted = await ns.requestPermission();
+    if (!granted) return;
+    await Future.wait([
+      ns.scheduleMealReminders(),
+      ns.scheduleWaterReminders(),
+      ns.scheduleDailySummary(),
+    ]);
   }
 
   void onSignUpPressed() => Get.toNamed('/signUp');

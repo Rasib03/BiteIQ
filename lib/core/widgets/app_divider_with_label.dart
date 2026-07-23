@@ -1,10 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../app/app_colors.dart';
 import '../../app/app_dimensions.dart';
 import '../../app/app_text_styles.dart';
 
-/// A horizontal divider with a centred text label.
-/// Used for "OR" separators between sign-in methods.
 class AppDividerWithLabel extends StatelessWidget {
   const AppDividerWithLabel({super.key, required this.label});
 

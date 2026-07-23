@@ -1,4 +1,4 @@
-import 'package:get/get.dart';
+﻿import 'package:get/get.dart';
 import '../profile/repository/firebase_profile_repository.dart';
 import '../profile/repository/profile_repository.dart';
 import 'repository/firebase_home_repository.dart';

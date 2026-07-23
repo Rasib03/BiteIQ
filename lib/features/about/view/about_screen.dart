@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
@@ -41,7 +41,7 @@ class AboutScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // ── Hero / Logo Block ─────────────────────────────────────────
+
             _LogoHero(
               isDark: isDark,
               textPrimary: textPrimary,
@@ -50,8 +50,7 @@ class AboutScreen extends StatelessWidget {
 
             const SizedBox(height: AppDimensions.spaceXXL),
 
-            // ── App Overview ─────────────────────────────────────────────
-            _SectionCard(
+_SectionCard(
               isDark: isDark,
               cardColor: cardColor,
               child: Column(
@@ -81,8 +80,7 @@ class AboutScreen extends StatelessWidget {
 
             const SizedBox(height: AppDimensions.spaceXL),
 
-            // ── Key Features ─────────────────────────────────────────────
-            _SectionCard(
+_SectionCard(
               isDark: isDark,
               cardColor: cardColor,
               child: Column(
@@ -139,8 +137,7 @@ class AboutScreen extends StatelessWidget {
 
             const SizedBox(height: AppDimensions.spaceXL),
 
-            // ── Version Info ──────────────────────────────────────────────
-            _SectionCard(
+_SectionCard(
               isDark: isDark,
               cardColor: cardColor,
               child: Column(
@@ -179,8 +176,7 @@ class AboutScreen extends StatelessWidget {
 
             const SizedBox(height: AppDimensions.spaceXXL),
 
-            // ── Footer ────────────────────────────────────────────────────
-            Text(
+Text(
               'Designed and developed with passion by SystemTimes.',
               textAlign: TextAlign.center,
               style: AppTextStyles.caption(color: textSecondary),
@@ -193,8 +189,6 @@ class AboutScreen extends StatelessWidget {
     );
   }
 }
-
-// ─── Sub-widgets ──────────────────────────────────────────────────────────────
 
 class _LogoHero extends StatelessWidget {
   const _LogoHero({

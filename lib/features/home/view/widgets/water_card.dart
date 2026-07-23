@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../app/app_colors.dart';
 import '../../../../app/app_dimensions.dart';
@@ -55,7 +55,7 @@ class WaterCard extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        '${vm.waterConsumed.toStringAsFixed(1)}L / ${vm.waterGoal.toStringAsFixed(1)}L',
+                        '${_fmt(vm.waterConsumed)}L / ${_fmt(vm.waterGoal)}L',
                         style: AppTextStyles.headlineSmall(
                           color: isDark
                               ? AppColors.textPrimaryDark
@@ -86,7 +86,7 @@ class WaterCard extends StatelessWidget {
                   ),
                   const SizedBox(height: AppDimensions.spaceSM),
                   Text(
-                    '${(vm.waterGoal - vm.waterConsumed).clamp(0, vm.waterGoal).toStringAsFixed(1)}L more to reach goal',
+                    '${_fmt((vm.waterGoal - vm.waterConsumed).clamp(0, vm.waterGoal))}L more to reach goal',
                     style: AppTextStyles.caption(
                       color: isDark
                           ? AppColors.textSecondaryDark
@@ -116,4 +116,13 @@ class WaterCard extends StatelessWidget {
       );
     });
   }
+}
+
+String _fmt(double v) {
+  final rounded = (v * 100).round() / 100;
+  if (rounded == rounded.truncateToDouble()) {
+    return rounded.truncate().toString();
+  }
+  final s = rounded.toStringAsFixed(2);
+  return s.endsWith('0') ? s.substring(0, s.length - 1) : s;
 }

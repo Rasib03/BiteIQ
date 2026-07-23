@@ -1,10 +1,9 @@
-abstract class AppStrings {
-  // App
+﻿abstract class AppStrings {
+
   static const String appName = 'BiteIQ';
   static const String appTagline = 'Eat smart. Live well.';
 
-  // Auth — Sign In
-  static const String signIn = 'Sign In';
+static const String signIn = 'Sign In';
   static const String signInWelcomeHeading = 'Welcome back!';
   static const String signInSubtitle =
       'Track your nutrition, hit your goals, and build healthier habits.';
@@ -18,8 +17,7 @@ abstract class AppStrings {
   static const String noAccount = "Don't have an account? ";
   static const String signUp = 'Sign Up';
 
-  // Auth — Sign Up
-  static const String signUpWelcomeHeading = 'Create account';
+static const String signUpWelcomeHeading = 'Create account';
   static const String signUpSubtitle = 'Join BiteIQ and start your journey.';
   static const String fullNameLabel = 'Full name';
   static const String fullNameHint = 'John Doe';
@@ -27,8 +25,7 @@ abstract class AppStrings {
   static const String confirmPasswordHint = 'Re-enter your password';
   static const String alreadyHaveAccount = 'Already have an account? ';
 
-  // Auth — Forgot Password
-  static const String forgotPasswordHeading = 'Forgot password?';
+static const String forgotPasswordHeading = 'Forgot password?';
   static const String forgotPasswordSubtitle =
       "Enter your email and we'll send you a link to reset your password.";
   static const String sendResetLink = 'Send reset link';
@@ -37,15 +34,13 @@ abstract class AppStrings {
   static const String checkYourEmail =
       'Check your inbox for password reset instructions.';
 
-  // Validation
-  static const String fieldRequired = 'This field is required.';
+static const String fieldRequired = 'This field is required.';
   static const String emailInvalid = 'Please enter a valid email address.';
   static const String passwordTooShort =
       'Password must be at least 8 characters.';
   static const String passwordsDoNotMatch = 'Passwords do not match.';
 
-  // Common
-  static const String loading = 'Loading...';
+static const String loading = 'Loading...';
   static const String retry = 'Retry';
   static const String cancel = 'Cancel';
   static const String confirm = 'Confirm';
@@ -55,15 +50,13 @@ abstract class AppStrings {
   static const String skip = 'Skip';
   static const String done = 'Done';
 
-  // Error Messages
-  static const String genericError = 'Something went wrong. Please try again.';
+static const String genericError = 'Something went wrong. Please try again.';
   static const String networkError =
       'No internet connection. Check your network.';
   static const String sessionExpired =
       'Your session has expired. Sign in again.';
 
-  // Home
-  static const String goodMorning = 'Good Morning';
+static const String goodMorning = 'Good Morning';
   static const String goodAfternoon = 'Good Afternoon';
   static const String goodEvening = 'Good Evening';
   static const String todayProgress = "Today's Progress";
@@ -88,8 +81,7 @@ abstract class AppStrings {
   static const String weeklySummary = 'Weekly Summary';
   static const String today = 'Today';
 
-  // Profile
-  static const String profile = 'Profile';
+static const String profile = 'Profile';
   static const String editProfile = 'Edit Profile';
   static const String healthSummary = 'Health Summary';
   static const String height = 'Height';

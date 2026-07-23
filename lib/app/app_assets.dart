@@ -1,4 +1,4 @@
-abstract class AppAssets {
+﻿abstract class AppAssets {
   static const String _images = 'assets/images';
   static const String _icons = 'assets/icons';
   static const String _svg = 'assets/svg';
@@ -15,4 +15,5 @@ abstract class AppAssets {
   static const String fireIcon = '$_icons/fire.png';
   static const String waterIcon = '$_icons/water.png';
   static const String scanIcon = '$_icons/scan.png';
+  static const String calorieIcon = '$_icons/Calorie.png';
 }

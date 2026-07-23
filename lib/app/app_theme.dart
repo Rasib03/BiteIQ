@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
@@ -29,8 +29,7 @@ abstract class AppTheme {
             : AppColors.textPrimaryLight,
       ),
 
-      // AppBar
-      appBarTheme: AppBarTheme(
+appBarTheme: AppBarTheme(
         elevation: 0,
         scrolledUnderElevation: 0,
         backgroundColor: isDark
@@ -45,8 +44,7 @@ abstract class AppTheme {
             : SystemUiOverlayStyle.dark,
       ),
 
-      // ElevatedButton
-      elevatedButtonTheme: ElevatedButtonThemeData(
+elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
           foregroundColor: AppColors.white,
@@ -58,8 +56,7 @@ abstract class AppTheme {
         ),
       ),
 
-      // OutlinedButton
-      outlinedButtonTheme: OutlinedButtonThemeData(
+outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.primary,
           side: const BorderSide(
@@ -73,8 +70,7 @@ abstract class AppTheme {
         ),
       ),
 
-      // TextButton
-      textButtonTheme: TextButtonThemeData(
+textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: AppColors.primary,
           padding: EdgeInsets.zero,
@@ -83,8 +79,7 @@ abstract class AppTheme {
         ),
       ),
 
-      // InputDecoration
-      inputDecorationTheme: InputDecorationTheme(
+inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: isDark ? AppColors.darkCard : AppColors.grey50,
         contentPadding: const EdgeInsets.symmetric(
@@ -128,14 +123,12 @@ abstract class AppTheme {
         ),
       ),
 
-      // Divider
-      dividerTheme: DividerThemeData(
+dividerTheme: DividerThemeData(
         color: isDark ? AppColors.darkDivider : AppColors.lightDivider,
         thickness: AppDimensions.dividerThickness,
       ),
 
-      // Card
-      cardTheme: CardThemeData(
+cardTheme: CardThemeData(
         elevation: 0,
         color: isDark ? AppColors.darkCard : AppColors.lightSurface,
         surfaceTintColor: Colors.transparent,
@@ -146,8 +139,7 @@ abstract class AppTheme {
     );
   }
 
-  // Color Schemes
-  static const ColorScheme _lightColorScheme = ColorScheme(
+static const ColorScheme _lightColorScheme = ColorScheme(
     brightness: Brightness.light,
     primary: AppColors.primary,
     onPrimary: AppColors.white,

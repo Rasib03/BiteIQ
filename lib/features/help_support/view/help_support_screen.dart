@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../app/app_colors.dart';
 import '../../../app/app_dimensions.dart';
-import '../../../app/app_strings.dart';
 import '../../../app/app_text_styles.dart';
 
 class HelpSupportScreen extends StatelessWidget {
@@ -62,7 +61,7 @@ class HelpSupportScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // ── Hero banner ───────────────────────────────────────────────
+
             _HeroBanner(
               isDark: isDark,
               textPrimary: textPrimary,
@@ -71,8 +70,7 @@ class HelpSupportScreen extends StatelessWidget {
 
             const SizedBox(height: AppDimensions.spaceXXL),
 
-            // ── FAQ Section label ─────────────────────────────────────────
-            Row(
+Row(
               children: [
                 const Icon(
                   Icons.help_outline_rounded,
@@ -89,8 +87,7 @@ class HelpSupportScreen extends StatelessWidget {
 
             const SizedBox(height: AppDimensions.spaceMD),
 
-            // ── FAQ Accordion ─────────────────────────────────────────────
-            _FaqAccordion(
+_FaqAccordion(
               items: _faqs,
               isDark: isDark,
               cardColor: cardColor,
@@ -100,8 +97,7 @@ class HelpSupportScreen extends StatelessWidget {
 
             const SizedBox(height: AppDimensions.spaceXXL),
 
-            // ── Contact Support Card ──────────────────────────────────────
-            _ContactSupportCard(
+_ContactSupportCard(
               isDark: isDark,
               cardColor: cardColor,
               textPrimary: textPrimary,
@@ -115,8 +111,6 @@ class HelpSupportScreen extends StatelessWidget {
     );
   }
 }
-
-// ─── Hero Banner ──────────────────────────────────────────────────────────────
 
 class _HeroBanner extends StatelessWidget {
   const _HeroBanner({
@@ -189,8 +183,6 @@ class _HeroBanner extends StatelessWidget {
     );
   }
 }
-
-// ─── FAQ Accordion ────────────────────────────────────────────────────────────
 
 class _FaqAccordion extends StatelessWidget {
   const _FaqAccordion({
@@ -297,8 +289,6 @@ class _FaqAccordion extends StatelessWidget {
   }
 }
 
-// ─── Contact Support Card ─────────────────────────────────────────────────────
-
 class _ContactSupportCard extends StatelessWidget {
   const _ContactSupportCard({
     required this.isDark,
@@ -315,7 +305,7 @@ class _ContactSupportCard extends StatelessWidget {
   static const _email = 'rasib.dev03@gmail.com';
 
   void _launchEmail(BuildContext context) {
-    // url_launcher is not in pubspec; use a snackbar as graceful fallback.
+
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('Email us at $_email'),
@@ -370,8 +360,7 @@ class _ContactSupportCard extends StatelessWidget {
           ),
           const SizedBox(height: AppDimensions.spaceMD),
 
-          // Email row
-          _InfoChip(
+_InfoChip(
             icon: Icons.alternate_email_rounded,
             label: 'Email Support',
             value: _email,
@@ -393,8 +382,7 @@ class _ContactSupportCard extends StatelessWidget {
 
           const SizedBox(height: AppDimensions.spaceLG),
 
-          // Email button
-          SizedBox(
+SizedBox(
             height: AppDimensions.buttonHeightSM,
             child: ElevatedButton.icon(
               onPressed: () => _launchEmail(context),
@@ -455,8 +443,6 @@ class _InfoChip extends StatelessWidget {
     );
   }
 }
-
-// ─── Data class ───────────────────────────────────────────────────────────────
 
 class _FaqItem {
   const _FaqItem({required this.question, required this.answer});

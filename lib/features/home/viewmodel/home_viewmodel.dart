@@ -1,9 +1,12 @@
-import 'dart:async';
+﻿import 'dart:async';
+import 'package:bite_iq/data/models/notification_item.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
+import '../../../core/services/notification_service.dart';
 import '../../../data/models/daily_log_model.dart';
 import '../../../data/models/meal_entry_model.dart';
 import '../../../data/models/user_profile_model.dart';
+import '../../notifications/viewmodel/notification_viewmodel.dart';
 import '../../profile/repository/profile_repository.dart';
 import '../repository/home_repository.dart';
 
@@ -22,6 +25,8 @@ class HomeViewModel extends GetxController {
   final _meals = RxList<MealEntryModel>([]);
   final _weeklyLogs = RxList<DailyLogModel>([]);
   final _isLoading = true.obs;
+
+  bool _calorieGoalNotified = false;
 
   UserProfileModel? get profile => _profile.value;
   DailyLogModel get dailyLog => _dailyLog.value;
@@ -54,12 +59,14 @@ class HomeViewModel extends GetxController {
 
   String get aiInsightMessage {
     final pct = (calorieProgress * 100).toInt();
-    if (pct < 30)
+    if (pct < 30) {
       return "Great start! You've consumed $pct% of your calorie goal today.";
+    }
 
     if (pct < 70) return "You're $pct% toward your calorie goal. Keep it up!";
-    if (pct < 90)
+    if (pct < 90) {
       return "Almost there — $pct% of your goal reached. Consider a light snack.";
+    }
 
     return "You've hit $pct% of your calorie goal. Great work today!";
   }
@@ -98,6 +105,14 @@ class HomeViewModel extends GetxController {
     _load();
   }
 
+  void scannerTapped() {
+    Get.toNamed('/scanner');
+  }
+
+  void historyTapped() {
+    Get.toNamed('/history');
+  }
+
   Future<void> _load() async {
     final uid = FirebaseAuth.instance.currentUser?.uid;
     if (uid == null) return;
@@ -108,12 +123,12 @@ class HomeViewModel extends GetxController {
 
     _logSub = _homeRepo.dailyLogStream(uid, today).listen((log) {
       _dailyLog.value = log;
+      _checkGoals();
     });
 
     _mealsSub = _homeRepo.todaysMealsStream(uid, today).listen((list) {
       _meals.assignAll(list);
     });
-
     final weekIds = List.generate(7, (i) {
       final d = DateTime.now().subtract(
         Duration(days: DateTime.now().weekday - 1 - i),
@@ -131,12 +146,28 @@ class HomeViewModel extends GetxController {
     await _homeRepo.addWater(uid, _todayId(), amountL);
   }
 
+  @override
   Future<void> refresh() async {
     _isLoading.value = true;
+    _calorieGoalNotified = false;
     await _logSub?.cancel();
     await _mealsSub?.cancel();
     await _weeklySub?.cancel();
     await _load();
+  }
+
+  void _checkGoals() {
+    if (!_calorieGoalNotified &&
+        caloriesConsumed >= calorieGoal &&
+        calorieGoal > 0) {
+      _calorieGoalNotified = true;
+      NotificationService.instance.showGoalReachedAlert(goalName: 'Calorie');
+      Get.find<NotificationViewModel>().add(
+        title: '🎯 Calorie Goal Reached!',
+        body: "Great work — you've hit your calorie goal for today.",
+        type: NotificationType.goal,
+      );
+    }
   }
 
   @override

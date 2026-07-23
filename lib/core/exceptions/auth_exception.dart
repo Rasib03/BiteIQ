@@ -1,12 +1,10 @@
-class AuthException implements Exception {
+﻿class AuthException implements Exception {
   const AuthException({required this.code, required this.message});
 
   final String code;
   final String message;
 
-  // ─── Named constructors for known error cases ──────────────────────────
-
-  const AuthException.invalidCredentials()
+const AuthException.invalidCredentials()
     : code = 'invalid-credentials',
       message = 'Incorrect email or password. Please try again.';
 

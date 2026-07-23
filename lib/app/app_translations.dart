@@ -1,35 +1,11 @@
-import 'package:get/get.dart';
+﻿import 'package:get/get.dart';
 
-/// Centralised localisation map for BiteIQ.
-///
-/// Usage in widgets:  Text('auth_sign_in'.tr)
-/// Locale switching:  Get.updateLocale(const Locale('ur', 'PK'));
-///
-/// Key convention: <category>_<descriptor>
-///   auth_*        → Authentication & Onboarding
-///   nav_*         → Main Navigation labels
-///   home_*        → Dashboard / Home screen
-///   meal_*        → Meal Tracking
-///   water_*       → Water Intake
-///   macro_*       → Macronutrient labels
-///   analytics_*   → Progress & Analytics
-///   profile_*     → Profile screen headings / stats
-///   settings_*    → App Settings tiles & subtitles
-///   about_*       → About BiteIQ screen
-///   help_*        → Help & Support screen
-///   privacy_*     → Privacy Policy screen
-///   common_*      → Shared / generic labels
-///   validation_*  → Form validation messages
-///   error_*       → Runtime error messages
 class AppTranslations extends Translations {
   @override
   Map<String, Map<String, String>> get keys => {'en_US': _en, 'ur_PK': _ur};
 
-  // ═══════════════════════════════════════════════════════════════════════════
-  // ENGLISH — en_US
-  // ═══════════════════════════════════════════════════════════════════════════
-  static const Map<String, String> _en = {
-    // ── App Identity ────────────────────────────────────────────────────────
+static const Map<String, String> _en = {
+
     'app_name': 'BiteIQ',
     'app_tagline': 'Eat smart. Live well.',
     'app_version_label': 'v1.0.0',
@@ -39,8 +15,7 @@ class AppTranslations extends Translations {
         'Designed and developed with passion by SystemTimes.',
     'app_copyright': '© 2026 SystemTimes. All rights reserved.',
 
-    // ── Authentication — Sign In ─────────────────────────────────────────────
-    'auth_sign_in': 'Sign In',
+'auth_sign_in': 'Sign In',
     'auth_welcome_back': 'Welcome back!',
     'auth_sign_in_subtitle':
         'Track your nutrition, hit your goals, and build healthier habits.',
@@ -54,8 +29,7 @@ class AppTranslations extends Translations {
     'auth_no_account': "Don't have an account? ",
     'auth_sign_up_link': 'Sign Up',
 
-    // ── Authentication — Sign Up ─────────────────────────────────────────────
-    'auth_sign_up': 'Sign Up',
+'auth_sign_up': 'Sign Up',
     'auth_create_account': 'Create account',
     'auth_sign_up_subtitle': 'Join BiteIQ and start your journey.',
     'auth_full_name_label': 'Full name',
@@ -65,8 +39,7 @@ class AppTranslations extends Translations {
     'auth_already_have_account': 'Already have an account? ',
     'auth_sign_in_link': 'Sign In',
 
-    // ── Authentication — Forgot Password ────────────────────────────────────
-    'auth_forgot_password_heading': 'Forgot password?',
+'auth_forgot_password_heading': 'Forgot password?',
     'auth_forgot_password_subtitle':
         "Enter your email and we'll send you a link to reset your password.",
     'auth_send_reset_link': 'Send reset link',
@@ -74,14 +47,12 @@ class AppTranslations extends Translations {
     'auth_reset_link_sent': 'Reset link sent!',
     'auth_check_email': 'Check your inbox for password reset instructions.',
 
-    // ── Validation ───────────────────────────────────────────────────────────
-    'validation_field_required': 'This field is required.',
+'validation_field_required': 'This field is required.',
     'validation_email_invalid': 'Please enter a valid email address.',
     'validation_password_too_short': 'Password must be at least 8 characters.',
     'validation_passwords_no_match': 'Passwords do not match.',
 
-    // ── Common / Shared ──────────────────────────────────────────────────────
-    'common_loading': 'Loading...',
+'common_loading': 'Loading...',
     'common_retry': 'Retry',
     'common_cancel': 'Cancel',
     'common_confirm': 'Confirm',
@@ -94,19 +65,16 @@ class AppTranslations extends Translations {
     'common_send_email': 'Send Email',
     'common_today': 'Today',
 
-    // ── Error Messages ───────────────────────────────────────────────────────
-    'error_generic': 'Something went wrong. Please try again.',
+'error_generic': 'Something went wrong. Please try again.',
     'error_network': 'No internet connection. Check your network.',
     'error_session_expired': 'Your session has expired. Sign in again.',
 
-    // ── Main Navigation ──────────────────────────────────────────────────────
-    'nav_home': 'Home',
+'nav_home': 'Home',
     'nav_scanner': 'Scanner',
     'nav_history': 'History',
     'nav_profile': 'Profile',
 
-    // ── Home / Dashboard ─────────────────────────────────────────────────────
-    'home_good_morning': 'Good Morning',
+'home_good_morning': 'Good Morning',
     'home_good_afternoon': 'Good Afternoon',
     'home_good_evening': 'Good Evening',
     'home_today_progress': "Today's Progress",
@@ -114,8 +82,7 @@ class AppTranslations extends Translations {
     'home_weekly_summary': 'Weekly Summary',
     'home_quick_actions': 'Quick Actions',
 
-    // ── Meal Tracking ────────────────────────────────────────────────────────
-    'meal_tracking': 'Meal Tracking',
+'meal_tracking': 'Meal Tracking',
     'meal_todays_meals': "Today's Meals",
     'meal_scan': 'Scan Meal',
     'meal_history': 'Meal History',
@@ -130,8 +97,7 @@ class AppTranslations extends Translations {
     'meal_food_name': 'Food Name',
     'meal_search_food': 'Search food…',
 
-    // ── Macronutrients ───────────────────────────────────────────────────────
-    'macro_macronutrients': 'Macronutrients',
+'macro_macronutrients': 'Macronutrients',
     'macro_protein': 'Protein',
     'macro_carbs': 'Carbs',
     'macro_fat': 'Fat',
@@ -139,8 +105,7 @@ class AppTranslations extends Translations {
     'macro_sugar': 'Sugar',
     'macro_sodium': 'Sodium',
 
-    // ── Water Intake ─────────────────────────────────────────────────────────
-    'water_intake': 'Water Intake',
+'water_intake': 'Water Intake',
     'water_tracker': 'Water',
     'water_add': '+ Add Water',
     'water_daily_goal': 'Daily Water Goal',
@@ -149,30 +114,26 @@ class AppTranslations extends Translations {
     'water_glasses': 'Glasses',
     'water_litres': 'Litres',
 
-    // ── Calories ─────────────────────────────────────────────────────────────
-    'cal_consumed': 'Consumed',
+'cal_consumed': 'Consumed',
     'cal_remaining': 'Remaining',
     'cal_goal': 'Goal',
     'cal_kcal': 'kcal',
     'cal_daily_goal': 'Calorie Goal',
     'cal_total': 'Calories',
 
-    // ── Analytics ────────────────────────────────────────────────────────────
-    'analytics_title': 'Analytics',
+'analytics_title': 'Analytics',
     'analytics_progress': 'Progress',
     'analytics_weekly': 'Weekly',
     'analytics_monthly': 'Monthly',
     'analytics_trends': 'Trends',
 
-    // ── Home extras ──────────────────────────────────────────────────────────
-    'home_daily_overview': "Here's your daily overview",
+'home_daily_overview': "Here's your daily overview",
     'home_progress_done': 'done',
     'home_water_to_goal': 'L more to reach goal',
     'home_no_meals': 'No meals logged today yet.',
     'home_try_different_email': 'Try a different email',
 
-    // ── Edit Profile ─────────────────────────────────────────────────────────
-    'edit_profile_title': 'Edit Profile',
+'edit_profile_title': 'Edit Profile',
     'edit_profile_save': 'Save',
     'edit_profile_save_changes': 'Save Changes',
     'edit_section_personal_info': 'Personal Info',
@@ -187,8 +148,7 @@ class AppTranslations extends Translations {
     'edit_field_current_goal': 'Current Goal',
     'edit_field_gender': 'Gender',
 
-    // ── Profile ──────────────────────────────────────────────────────────────
-    'profile_title': 'Profile',
+'profile_title': 'Profile',
     'profile_edit': 'Edit Profile',
     'profile_personal_info': 'Personal Information',
     'profile_health_summary': 'Health Summary',
@@ -209,8 +169,7 @@ class AppTranslations extends Translations {
     'profile_delete_confirm_body':
         'This will permanently delete your account and all data. This cannot be undone.',
 
-    // ── Settings Tiles ───────────────────────────────────────────────────────
-    'settings_title': 'Settings',
+'settings_title': 'Settings',
     'settings_notifications': 'Notification Settings',
     'settings_notifications_subtitle': 'Meal reminders, water alerts',
     'settings_dark_mode': 'Dark Mode',
@@ -222,8 +181,7 @@ class AppTranslations extends Translations {
     'settings_help_support': 'Help & Support',
     'settings_about': 'About BiteIQ',
 
-    // ── About BiteIQ Screen ──────────────────────────────────────────────────
-    'about_title': 'About BiteIQ',
+'about_title': 'About BiteIQ',
     'about_overview_heading': 'App Overview',
     'about_overview_body':
         'Welcome to BiteIQ—your intelligent companion for smarter, healthier '
@@ -247,8 +205,7 @@ class AppTranslations extends Translations {
     'about_version_version': 'Version',
     'about_version_platform': 'Platform',
 
-    // ── Help & Support Screen ────────────────────────────────────────────────
-    'help_title': 'Help & Support',
+'help_title': 'Help & Support',
     'help_hero_heading': "We're here to help",
     'help_hero_subtitle':
         'Browse our FAQs or reach the SystemTimes team directly.',
@@ -275,8 +232,7 @@ class AppTranslations extends Translations {
     'help_contact_response_value': '24 – 48 hours',
     'help_email_snackbar': 'Email us at rasib.dev03@gmail.com',
 
-    // ── Privacy Policy Screen ────────────────────────────────────────────────
-    'privacy_title': 'Privacy Policy',
+'privacy_title': 'Privacy Policy',
     'privacy_last_updated': 'Last Updated: July 2026',
     'privacy_intro':
         'Your privacy is critically important to us. This Privacy Policy outlines '
@@ -311,11 +267,8 @@ class AppTranslations extends Translations {
         'at rasib.dev03@gmail.com.',
   };
 
-  // ═══════════════════════════════════════════════════════════════════════════
-  // URDU — ur_PK
-  // ═══════════════════════════════════════════════════════════════════════════
-  static const Map<String, String> _ur = {
-    // ── App Identity ────────────────────────────────────────────────────────
+static const Map<String, String> _ur = {
+
     'app_name': 'بائٹ آئی کیو',
     'app_tagline': 'سمارٹ کھائیں۔ صحت مند رہیں۔',
     'app_version_label': 'v1.0.0',
@@ -325,8 +278,7 @@ class AppTranslations extends Translations {
         'SystemTimes کی جانب سے محبت کے ساتھ ڈیزائن اور تیار کردہ۔',
     'app_copyright': '© 2026 SystemTimes۔ جملہ حقوق محفوظ ہیں۔',
 
-    // ── Authentication — Sign In ─────────────────────────────────────────────
-    'auth_sign_in': 'لاگ اِن',
+'auth_sign_in': 'لاگ اِن',
     'auth_welcome_back': 'خوش آمدید!',
     'auth_sign_in_subtitle':
         'اپنی غذائیت ٹریک کریں، اہداف حاصل کریں، اور صحت مند عادات اپنائیں۔',
@@ -340,8 +292,7 @@ class AppTranslations extends Translations {
     'auth_no_account': 'اکاؤنٹ نہیں ہے؟ ',
     'auth_sign_up_link': 'سائن اَپ',
 
-    // ── Authentication — Sign Up ─────────────────────────────────────────────
-    'auth_sign_up': 'سائن اَپ',
+'auth_sign_up': 'سائن اَپ',
     'auth_create_account': 'اکاؤنٹ بنائیں',
     'auth_sign_up_subtitle': 'BiteIQ میں شامل ہوں اور اپنا سفر شروع کریں۔',
     'auth_full_name_label': 'پورا نام',
@@ -351,8 +302,7 @@ class AppTranslations extends Translations {
     'auth_already_have_account': 'پہلے سے اکاؤنٹ ہے؟ ',
     'auth_sign_in_link': 'لاگ اِن',
 
-    // ── Authentication — Forgot Password ────────────────────────────────────
-    'auth_forgot_password_heading': 'پاس ورڈ بھول گئے؟',
+'auth_forgot_password_heading': 'پاس ورڈ بھول گئے؟',
     'auth_forgot_password_subtitle':
         'اپنی ای میل درج کریں اور ہم آپ کو پاس ورڈ ری سیٹ کا لنک بھیجیں گے۔',
     'auth_send_reset_link': 'ری سیٹ لنک بھیجیں',
@@ -361,14 +311,12 @@ class AppTranslations extends Translations {
     'auth_check_email':
         'پاس ورڈ ری سیٹ کی ہدایات کے لیے اپنا ان باکس چیک کریں۔',
 
-    // ── Validation ───────────────────────────────────────────────────────────
-    'validation_field_required': 'یہ فیلڈ ضروری ہے۔',
+'validation_field_required': 'یہ فیلڈ ضروری ہے۔',
     'validation_email_invalid': 'براہ کرم درست ای میل پتہ درج کریں۔',
     'validation_password_too_short': 'پاس ورڈ کم از کم 8 حروف کا ہونا چاہیے۔',
     'validation_passwords_no_match': 'پاس ورڈ مطابقت نہیں رکھتے۔',
 
-    // ── Common / Shared ──────────────────────────────────────────────────────
-    'common_loading': 'لوڈ ہو رہا ہے...',
+'common_loading': 'لوڈ ہو رہا ہے...',
     'common_retry': 'دوبارہ کوشش کریں',
     'common_cancel': 'منسوخ',
     'common_confirm': 'تصدیق کریں',
@@ -381,19 +329,16 @@ class AppTranslations extends Translations {
     'common_send_email': 'ای میل بھیجیں',
     'common_today': 'آج',
 
-    // ── Error Messages ───────────────────────────────────────────────────────
-    'error_generic': 'کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔',
+'error_generic': 'کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔',
     'error_network': 'انٹرنیٹ کنکشن نہیں ہے۔ اپنا نیٹ ورک چیک کریں۔',
     'error_session_expired': 'آپ کا سیشن ختم ہو گیا ہے۔ دوبارہ لاگ اِن کریں۔',
 
-    // ── Main Navigation ──────────────────────────────────────────────────────
-    'nav_home': 'ہوم',
+'nav_home': 'ہوم',
     'nav_scanner': 'اسکینر',
     'nav_history': 'تاریخ',
     'nav_profile': 'پروفائل',
 
-    // ── Home / Dashboard ─────────────────────────────────────────────────────
-    'home_good_morning': 'صبح بخیر',
+'home_good_morning': 'صبح بخیر',
     'home_good_afternoon': 'دوپہر بخیر',
     'home_good_evening': 'شام بخیر',
     'home_today_progress': 'آج کی پیش رفت',
@@ -401,8 +346,7 @@ class AppTranslations extends Translations {
     'home_weekly_summary': 'ہفتہ وار خلاصہ',
     'home_quick_actions': 'فوری اقدامات',
 
-    // ── Meal Tracking ────────────────────────────────────────────────────────
-    'meal_tracking': 'کھانے کا ریکارڈ',
+'meal_tracking': 'کھانے کا ریکارڈ',
     'meal_todays_meals': 'آج کے کھانے',
     'meal_scan': 'کھانا اسکین کریں',
     'meal_history': 'کھانوں کی تاریخ',
@@ -417,8 +361,7 @@ class AppTranslations extends Translations {
     'meal_food_name': 'خوراک کا نام',
     'meal_search_food': 'خوراک تلاش کریں…',
 
-    // ── Macronutrients ───────────────────────────────────────────────────────
-    'macro_macronutrients': 'میکرو نیوٹرینٹس',
+'macro_macronutrients': 'میکرو نیوٹرینٹس',
     'macro_protein': 'پروٹین',
     'macro_carbs': 'کاربوہائیڈریٹ',
     'macro_fat': 'چربی',
@@ -426,8 +369,7 @@ class AppTranslations extends Translations {
     'macro_sugar': 'شکر',
     'macro_sodium': 'سوڈیم',
 
-    // ── Water Intake ─────────────────────────────────────────────────────────
-    'water_intake': 'پانی کی مقدار',
+'water_intake': 'پانی کی مقدار',
     'water_tracker': 'پانی',
     'water_add': '+ پانی شامل کریں',
     'water_daily_goal': 'روزانہ پانی کا ہدف',
@@ -436,30 +378,26 @@ class AppTranslations extends Translations {
     'water_glasses': 'گلاس',
     'water_litres': 'لیٹر',
 
-    // ── Calories ─────────────────────────────────────────────────────────────
-    'cal_consumed': 'کھایا گیا',
+'cal_consumed': 'کھایا گیا',
     'cal_remaining': 'باقی',
     'cal_goal': 'ہدف',
     'cal_kcal': 'کیلو کیلوری',
     'cal_daily_goal': 'حراروں کا ہدف',
     'cal_total': 'حرارے',
 
-    // ── Analytics ────────────────────────────────────────────────────────────
-    'analytics_title': 'تجزیات',
+'analytics_title': 'تجزیات',
     'analytics_progress': 'پیش رفت',
     'analytics_weekly': 'ہفتہ وار',
     'analytics_monthly': 'ماہانہ',
     'analytics_trends': 'رجحانات',
 
-    // ── Home extras ──────────────────────────────────────────────────────────
-    'home_daily_overview': 'آج کا مختصر جائزہ',
+'home_daily_overview': 'آج کا مختصر جائزہ',
     'home_progress_done': 'مکمل',
     'home_water_to_goal': 'لیٹر ہدف تک باقی',
     'home_no_meals': 'آج ابھی تک کوئی کھانا درج نہیں کیا گیا۔',
     'home_try_different_email': 'مختلف ای میل آزمائیں',
 
-    // ── Edit Profile ─────────────────────────────────────────────────────────
-    'edit_profile_title': 'پروفائل ترمیم کریں',
+'edit_profile_title': 'پروفائل ترمیم کریں',
     'edit_profile_save': 'محفوظ کریں',
     'edit_profile_save_changes': 'تبدیلیاں محفوظ کریں',
     'edit_section_personal_info': 'ذاتی معلومات',
@@ -474,8 +412,7 @@ class AppTranslations extends Translations {
     'edit_field_current_goal': 'موجودہ ہدف',
     'edit_field_gender': 'جنس',
 
-    // ── Profile ──────────────────────────────────────────────────────────────
-    'profile_title': 'پروفائل',
+'profile_title': 'پروفائل',
     'profile_edit': 'پروفائل ترمیم کریں',
     'profile_personal_info': 'ذاتی معلومات',
     'profile_health_summary': 'صحت کا خلاصہ',
@@ -496,8 +433,7 @@ class AppTranslations extends Translations {
     'profile_delete_confirm_body':
         'اس سے آپ کا اکاؤنٹ اور تمام ڈیٹا مستقل طور پر حذف ہو جائے گا۔ یہ عمل واپس نہیں ہو سکتا۔',
 
-    // ── Settings Tiles ───────────────────────────────────────────────────────
-    'settings_title': 'سیٹنگز',
+'settings_title': 'سیٹنگز',
     'settings_notifications': 'اطلاع کی ترتیبات',
     'settings_notifications_subtitle': 'کھانے کے یاد دہانی، پانی کے الرٹ',
     'settings_dark_mode': 'ڈارک موڈ',
@@ -509,8 +445,7 @@ class AppTranslations extends Translations {
     'settings_help_support': 'مدد اور سپورٹ',
     'settings_about': 'BiteIQ کے بارے میں',
 
-    // ── About BiteIQ Screen ──────────────────────────────────────────────────
-    'about_title': 'BiteIQ کے بارے میں',
+'about_title': 'BiteIQ کے بارے میں',
     'about_overview_heading': 'ایپ کا تعارف',
     'about_overview_body':
         'BiteIQ میں خوش آمدید — آپ کی صحت مند غذائیت کا ذہین ساتھی۔ BiteIQ آپ کی روزانہ کی خوراک سے اندازہ لگانے کی ضرورت ختم کرتا ہے؛ کھانوں کا ریکارڈ رکھنا، پانی کی نگرانی، اور غذائی عادات کو واضح طور پر سمجھنا ممکن بناتا ہے۔ ہمارا مقصد آپ کو فٹنس اہداف حاصل کرنے، پائیدار معمولات بنانے، اور ہر نوالے میں باخبر انتخاب کرنے کا اختیار دینا ہے۔',
@@ -529,8 +464,7 @@ class AppTranslations extends Translations {
     'about_version_version': 'ورژن',
     'about_version_platform': 'پلیٹ فارم',
 
-    // ── Help & Support Screen ────────────────────────────────────────────────
-    'help_title': 'مدد اور سپورٹ',
+'help_title': 'مدد اور سپورٹ',
     'help_hero_heading': 'ہم آپ کی مدد کے لیے حاضر ہیں',
     'help_hero_subtitle':
         'اکثر پوچھے گئے سوالات دیکھیں یا SystemTimes ٹیم سے براہ راست رابطہ کریں۔',
@@ -553,8 +487,7 @@ class AppTranslations extends Translations {
     'help_contact_response_value': '24 سے 48 گھنٹے',
     'help_email_snackbar': 'ہمیں ای میل کریں: rasib.dev03@gmail.com',
 
-    // ── Privacy Policy Screen ────────────────────────────────────────────────
-    'privacy_title': 'رازداری کی پالیسی',
+'privacy_title': 'رازداری کی پالیسی',
     'privacy_last_updated': 'آخری تازہ کاری: جولائی 2026',
     'privacy_intro':
         'آپ کی رازداری ہمارے لیے انتہائی اہم ہے۔ یہ پالیسی بیان کرتی ہے کہ SystemTimes BiteIQ موبائل ایپلیکیشن استعمال کرتے وقت آپ کی معلومات کو کس طرح استعمال، محفوظ اور تحفظ فراہم کرتا ہے۔',

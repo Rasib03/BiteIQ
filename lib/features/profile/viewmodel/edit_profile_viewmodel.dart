@@ -1,4 +1,4 @@
-import 'package:bite_iq/features/profile/viewmodel/profile_viewmodel.dart';
+﻿import 'package:bite_iq/features/profile/viewmodel/profile_viewmodel.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -151,16 +151,18 @@ class EditProfileViewModel extends GetxController {
   String? validateCalorieGoal(String? v) {
     if (v == null || v.isEmpty) return 'Calorie goal is required.';
     final n = int.tryParse(v);
-    if (n == null || n < 500 || n > 10000)
+    if (n == null || n < 500 || n > 10000) {
       return 'Enter a value between 500–10000.';
+    }
     return null;
   }
 
   String? validateWaterGoal(String? v) {
     if (v == null || v.isEmpty) return 'Water goal is required.';
     final n = double.tryParse(v);
-    if (n == null || n < 0.5 || n > 10)
+    if (n == null || n < 0.5 || n > 10) {
       return 'Enter a value between 0.5–10 L.';
+    }
 
     return null;
   }

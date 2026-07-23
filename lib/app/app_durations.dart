@@ -1,4 +1,4 @@
-abstract class AppDurations {
+﻿abstract class AppDurations {
   static const Duration fast = Duration(milliseconds: 150);
   static const Duration normal = Duration(milliseconds: 250);
   static const Duration medium = Duration(milliseconds: 350);

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../app/app_colors.dart';
@@ -36,7 +36,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
           vertical: AppDimensions.paddingXL,
         ),
         children: [
-          // ── Header ────────────────────────────────────────────────────
+
           _PolicyHeader(
             isDark: isDark,
             textPrimary: textPrimary,
@@ -45,8 +45,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
 
           const SizedBox(height: AppDimensions.spaceXXL),
 
-          // ── Intro paragraph ───────────────────────────────────────────
-          Text(
+Text(
             'Your privacy is critically important to us. This Privacy Policy '
             'outlines how SystemTimes handles, stores, and protects your '
             'information when you use the BiteIQ mobile application.',
@@ -55,8 +54,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
 
           const SizedBox(height: AppDimensions.spaceXXL),
 
-          // ── Section 1 ─────────────────────────────────────────────────
-          _PolicySection(
+_PolicySection(
             number: '1',
             title: 'Information Collection & Use',
             isDark: isDark,
@@ -83,8 +81,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
 
           const SizedBox(height: AppDimensions.spaceXL),
 
-          // ── Section 2 ─────────────────────────────────────────────────
-          _PolicySection(
+_PolicySection(
             number: '2',
             title: 'Data Security & Storage',
             isDark: isDark,
@@ -104,8 +101,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
 
           const SizedBox(height: AppDimensions.spaceXL),
 
-          // ── Section 3 ─────────────────────────────────────────────────
-          _PolicySection(
+_PolicySection(
             number: '3',
             title: 'Third-Party Services',
             isDark: isDark,
@@ -125,8 +121,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
 
           const SizedBox(height: AppDimensions.spaceXL),
 
-          // ── Section 4 ─────────────────────────────────────────────────
-          _PolicySection(
+_PolicySection(
             number: '4',
             title: 'Your Consent & Data Deletion',
             isDark: isDark,
@@ -146,8 +141,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
 
           const SizedBox(height: AppDimensions.spaceXXL),
 
-          // ── Footer ────────────────────────────────────────────────────
-          Center(
+Center(
             child: Text(
               '© 2026 SystemTimes. All rights reserved.',
               style: AppTextStyles.caption(color: textSecondary),
@@ -160,8 +154,6 @@ class PrivacyPolicyScreen extends StatelessWidget {
     );
   }
 }
-
-// ─── Policy Header ────────────────────────────────────────────────────────────
 
 class _PolicyHeader extends StatelessWidget {
   const _PolicyHeader({
@@ -235,8 +227,6 @@ class _PolicyHeader extends StatelessWidget {
   }
 }
 
-// ─── Policy Section ───────────────────────────────────────────────────────────
-
 class _PolicySection extends StatelessWidget {
   const _PolicySection({
     required this.number,
@@ -276,7 +266,7 @@ class _PolicySection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Section heading row
+
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -308,8 +298,7 @@ class _PolicySection extends StatelessWidget {
 
           const SizedBox(height: AppDimensions.spaceMD),
 
-          // Body points
-          ...children.map(
+...children.map(
             (point) => _PolicyPointWidget(
               point: point,
               textPrimary: textPrimary,
@@ -321,8 +310,6 @@ class _PolicySection extends StatelessWidget {
     );
   }
 }
-
-// ─── Policy Point ─────────────────────────────────────────────────────────────
 
 class _PolicyPoint {
   const _PolicyPoint({this.heading, required this.body});
