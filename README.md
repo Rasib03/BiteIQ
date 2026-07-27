@@ -1,9 +1,36 @@
 # BiteIQ
 
-**Smart, effortless nutrition tracking.**
+<p align="center">
+  <img src="banner1.png" alt="BiteIQ Hero Banner" width="100%" />
+</p>
+
+**Smart, effortless nutrition tracking.**  
 Log meals, hit your macros, and stay on top of your goals — powered by Flutter & Firebase.
 
 `Flutter` · `Dart` · `Firebase (Auth + Firestore)` · `GetX` · `Android` · `iOS` · **Status: In Development**
+
+---
+
+## 📱 App Screenshots
+
+<p align="center">
+  <img src="1.jpeg" width="23%" alt="App Screenshot 1" />
+  <img src="2.jpeg" width="23%" alt="App Screenshot 2" />
+  <img src="3.jpeg" width="23%" alt="App Screenshot 3" />
+  <img src="4.jpeg" width="23%" alt="App Screenshot 4" />
+</p>
+
+<details>
+  <summary><b>📸 View More Screenshots (Click to Expand)</b></summary>
+  <br>
+  <p align="center">
+    <img src="5.jpeg" width="23%" alt="App Screenshot 5" />
+    <img src="6.jpeg" width="23%" alt="App Screenshot 6" />
+    <img src="banner2.png" width="48%" alt="BiteIQ Feature Banner" />
+  </p>
+</details>
+
+---
 
 ## Overview
 
@@ -48,103 +75,3 @@ It's built with a clean, feature-first **MVVM + Repository** architecture, makin
 ## 🏗️ Architecture
 
 BiteIQ follows a **feature-first, clean architecture** approach: each feature owns its full vertical slice (repository → viewmodel → view), which keeps business logic, state, and UI cleanly separated and independently testable.
-
-```
-lib/
-├── app/                 # Theming, routing, strings, translations, app-wide bindings
-├── core/                # Shared widgets, custom exceptions, route middleware
-├── data/
-│   └── models/          # MealEntryModel, DailyLogModel, UserProfileModel
-└── features/
-    ├── authentication/  # Sign in, sign up, forgot password, Google sign-in
-    ├── home/             # Dashboard: calories, macros, water, weekly summary
-    ├── profile/          # View & edit profile, BMI
-    ├── about/
-    ├── help_support/
-    └── privacy_policy/
-```
-
-Each feature module is structured as:
-
-```
-feature/
-├── <feature>_binding.dart      # GetX dependency injection
-├── repository/
-│   ├── <feature>_repository.dart          # Abstract contract
-│   └── firebase_<feature>_repository.dart # Firestore implementation
-├── viewmodel/
-│   └── <feature>_viewmodel.dart           # GetxController — reactive state (.obs / Rxn / RxList)
-└── view/
-    ├── <screen>.dart
-    └── widgets/                            # Screen-specific widgets
-```
-
-Routes are centrally defined in `app/routes.dart`, protected by an `AuthMiddleware` that redirects unauthenticated users to the sign-in screen.
-
-## 🔥 Firestore Data Model
-
-```
-users/{uid}
-│   displayName, email, heightCm, weightKg, dailyCalorieGoal,
-│   dailyWaterGoalL, currentGoal, streakDays, mealsLogged, ...
-│
-└── dailyLogs/{yyyy-MM-dd}
-    │   caloriesConsumed, proteinG, carbsG, fatG, waterL
-    │
-    └── meals/{mealId}
-            name, category, calories, proteinG, carbsG, fatG, loggedAt
-```
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Flutter SDK ≥ 3.8.1
-- A Firebase project (Authentication + Cloud Firestore enabled)
-- Android Studio / Xcode for platform builds
-
-### Setup
-
-```bash
-# 1. Clone the repo
-git clone https://github.com/Rasib03/BiteIQ.git
-cd BiteIQ
-
-# 2. Install dependencies
-flutter pub get
-
-# 3. Connect your own Firebase project
-#    (generates lib/firebase_options.dart + platform config files)
-flutterfire configure
-
-# 4. Run the app
-flutter run
-```
-
-> **Note:** Enable **Email/Password** and **Google** sign-in providers in the Firebase console, and create a Cloud Firestore database in production or test mode.
-
-## 🗺️ Roadmap
-
-- [x] Authentication (Email/Password, Google Sign-In)
-- [x] Home dashboard — calories, macros, water, weekly summary
-- [x] Profile management + BMI
-- [x] AI-powered meal scanning (photo → calorie/macro estimation)
-- [x] Meal history screen
-- [x] Nutrition analytics & trends
-- [x] Reminders & notifications
-
-## 👤 Author
-
-**Muhammad Rasib**
-
-- GitHub: [@Rasib03](https://github.com/Rasib03)
-- LinkedIn: [linkedin.com/in/rasib03](https://linkedin.com/in/rasib03)
-- Portfolio: [portfolio-rasib03.vercel.app](https://portfolio-rasib03.vercel.app)
-
-## 📄 License
-
-This project currently has no formal license attached. If you'd like it open for reuse, an [MIT License](https://choosealicense.com/licenses/mit/) is a common, permissive choice for portfolio projects — happy to add the `LICENSE` file if you want.
-
----
-
-Made with 💚 and Flutter
