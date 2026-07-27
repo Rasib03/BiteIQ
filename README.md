@@ -128,10 +128,10 @@ flutter run
 - [x] Authentication (Email/Password, Google Sign-In)
 - [x] Home dashboard — calories, macros, water, weekly summary
 - [x] Profile management + BMI
-- [ ] AI-powered meal scanning (photo → calorie/macro estimation)
-- [ ] Meal history screen
-- [ ] Nutrition analytics & trends
-- [ ] Reminders & notifications
+- [x] AI-powered meal scanning (photo → calorie/macro estimation)
+- [x] Meal history screen
+- [x] Nutrition analytics & trends
+- [x] Reminders & notifications
 
 ## 👤 Author
 
